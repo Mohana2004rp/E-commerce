@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Buy Now - Checkout</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 30px;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .product-list, .payment-box {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 20px auto;
+      max-width: 500px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      padding: 8px 0;
+      border-bottom: 1px solid #ddd;
+    }
+    .total {
+      text-align: right;
+      font-weight: bold;
+      padding-top: 10px;
+    }
+    .payment-box h2 {
+      text-align: center;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    button {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+  <h1>🛒 Your Buy Now Products</h1>
+
+  <div class="product-list">
+    <ul id="buyNowList"></ul>
+    <p class="total" id="totalPrice"></p>
+  </div>
+
+  <div class="payment-box">
+    <h2>💳 Payment Details</h2>
+    <form id="paymentForm">
+      <input type="text" id="name" placeholder="Enter your Name" required>
+      <input type="email" id="email" placeholder="Enter your Email" required>
+      <input type="text" id="card" placeholder="Card Number" required maxlength="16">
+      <input type="text" id="expiry" placeholder="MM/YY" required maxlength="5">
+      <input type="text" id="cvv" placeholder="CVV" required maxlength="3">
+      <select id="method">
+        <option>Credit Card</option>
+        <option>Debit Card</option>
+        <option>UPI</option>
+      </select>
+      <button type="submit">Make Payment</button>
+    </form>
+  </div>
+
+  <script>
+    // Load Buy Now products
+    const buyNowList = document.getElementById("buyNowList");
+    const totalPrice = document.getElementById("totalPrice");
+    const buyNowProducts = JSON.parse(localStorage.getItem("buyNowProducts")) || [];
+
+    let total = 0;
+
+    if (buyNowProducts.length === 0) {
+      buyNowList.innerHTML = "<li>No products selected.</li>";
+    } else {
+      buyNowProducts.forEach(p => {
+        const li = document.createElement("li");
+        li.textContent = `${p.name} - ${p.price}`;
+        buyNowList.appendChild(li);
+
+        // Extract ₹ number and add to total
+        const priceValue = parseInt(p.price.replace(/[^\d]/g, ""));
+        total += priceValue;
+      });
+      totalPrice.textContent = `Total: ₹${total}`;
+    }
+
+    // Handle payment form
+    document.getElementById("paymentForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("✅ Payment Successful! Thank you for your purchase.");
+      localStorage.removeItem("buyNowProducts");
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

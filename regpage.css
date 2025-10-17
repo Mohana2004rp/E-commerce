@@ -1,0 +1,40 @@
+body {
+    background: white;
+    height: 100vh;
+    display: flex;
+    align-items: center; 
+    justify-content: center;
+}
+h2 {
+    text-align: center;
+    margin-top:3%;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+form {
+    background-color: rgb(218, 233, 245);
+    padding: 60px;
+    border: 1px solid rgb(238, 236, 233);
+    border-radius: 3%;
+    width: 300px;
+    height: 550px;
+}
+input {
+    width: 100%;
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px;
+}
+button {
+    background-color: rgb(19, 232, 12);
+    color: white;
+    padding: 8px;
+    border-radius: 4px;
+    border: 2px;
+    margin: 10px;
+    width: 160px;
+    cursor: pointer;
+    margin-left: 90px;
+}
+button:hover {
+    background-color: rgb(42, 12, 234);
+} 

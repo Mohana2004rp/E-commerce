@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Electronics Store</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+    }
+
+    header {
+      background-color: #333;
+      color: white;
+      padding: 15px 0;
+      text-align: center;
+    }
+
+    nav {
+      background-color: #444;
+      overflow: hidden;
+    }
+
+    nav a {
+      float: left;
+      display: block;
+      color: #fff;
+      padding: 14px 20px;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      background-color: #ddd;
+      color: black;
+    }
+
+    .search-bar {
+      text-align: center;
+      padding: 15px;
+      background-color: #eee;
+    }
+
+    .search-bar input {
+      width: 50%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      padding: 15px;
+      text-align: center;
+    }
+
+    .card img {
+      width: 50%;
+      height: 100px;
+      object-fit: contain;
+    }
+
+    .card h3 {
+      margin: 10px 0;
+    }
+
+    .card button {
+      margin: 5px;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 120px; 
+    }
+
+    .card .add-to-cart {
+      background-color: #28a745;
+    }
+    .card .add-to-cart:hover {
+      background-color: #218838;
+    }
+
+    .card .buy-now {
+      background-color: #007bff;
+    }
+    .card .buy-now:hover {
+      background-color: #0056b3;
+    }
+
+    #cart {
+      background: #fff;
+      border-top: 2px solid #333;
+      padding: 15px;
+      margin: 20px;
+      border-radius: 8px;
+    }
+    #cart h2 {
+      margin: 0 0 10px;
+    }
+    #cart ul {
+      list-style: none;
+      padding: 0;
+    }
+    #cart ul li {
+      padding: 5px 0;
+      border-bottom: 1px solid #ddd;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>HOME PAGE</h1>
+  <p>Your Electronics shop</p>
+</header>
+
+<nav>
+  <a href="Home.html">Home</a>
+  <a href="Electro.html">Electronics</a>
+  <a href="Appliance.html">Appliances</a>
+  <a href="E commerce.html">E-Websites</a>
+  <a href="login.html">Sign Up</a>
+</nav>
+
+<div class="search-bar">
+  <input type="text" id="searchInput" placeholder="Search products...">
+</div>
+
+<div class="container">
+  <div class="card">
+    <img src="OnePlus-Open-Apex-Edition-Crimson-Shadow-red-versus-black.webp" alt="Smart Mobile">
+    <h3>Mobiles</h3>
+    <p class="Description">Smart Mobile</p>
+    <p class="price">₹9,999</p>
+    <button class="add-to-cart">Add to Cart</button>
+    <button class="buy-now">Buy Now</button>
+    <p class="stock">In Stock: <span>11</span></p>
+  </div>
+
+  <div class="card">
+    <img src="nXN30Oqz1l-kelvinator-krf-g280rbvmmz-refrigerators-492911301-i-1-1200wx1200h.avif" alt="Refrigerator">
+    <h3>Refrigerator</h3>
+    <p class="Description">Double Door Fridge</p>
+    <p class="price">₹49,999</p>
+    <button class="add-to-cart">Add to Cart</button>
+    <button class="buy-now">Buy Now</button>
+    <p class="stock">In Stock: <span>10</span></p>
+  </div>
+
+  <div class="card">
+    <img src="1680329785269_Mixer Grinder-500 Watt-01 (1).jpg" alt="Mixes Grinder">
+    <h3>Mixes Grinder</h3>
+    <p class="Description">New Model</p>
+    <p class="price">₹6,999</p>
+    <button class="add-to-cart">Add to Cart</button>
+    <button class="buy-now">Buy Now</button>
+    <p class="stock">In Stock: <span>7</span></p>
+  </div>
+
+  <div class="card">
+    <img src="64c20c2bae93f256f9636d18-lenovo-ideapad-3-14-fhd-pc-laptop.jpg" alt="Laptops">
+    <h3>Laptops</h3>
+    <p class="Description">Lenovo</p>
+    <p class="price">₹6,999</p>
+    <button class="add-to-cart">Add to Cart</button>
+    <button class="buy-now">Buy Now</button>
+    <p class="stock">In Stock: <span>4</span></p>
+  </div>
+
+  <div class="card">
+    <img src="b5279b87c217f00ef36c4a89f1cfd98a.jpg" alt="Washing Machines">
+    <h3>Machines</h3>
+    <p class="Description">Isolated on transparent</p>
+    <p class="price">₹6,999</p>
+    <button class="add-to-cart">Add to Cart</button>
+    <button class="buy-now">Buy Now</button>
+    <p class="stock">In Stock: <span>3</span></p>
+  </div>
+
+  <div class="card">
+    <img src="pngtree-camera-with-lens-png-image_14022431.png" alt="Camera">
+    <h3>Camera</h3>
+    <p class="Description">Digital Camera</p>
+    <p class="price">₹12,999</p>
+    <button class="add-to-cart">Add to Cart</button>
+    <button class="buy-now">Buy Now</button>
+    <p class="stock">In Stock: <span>6</span></p>
+  </div>
+</div>
+
+<div id="cart">
+  <h2>🛒 Available Stock / Cart</h2>
+  <ul id="cart-items"></ul>
+</div>
+
+<script src="estore.js"></script>
+</body>
+</html>
